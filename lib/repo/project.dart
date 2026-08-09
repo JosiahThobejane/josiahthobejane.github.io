@@ -22,26 +22,19 @@ class ProjectRepo {
       tags: ["Flutter", "GetX", "Firebase", "Firestore", "Cloud Functions"],
       color: Color.fromRGBO(26, 122, 74, 1),
       icon: Icons.forum,
-      githubUrl: "https://github.com/JosiahThobejane/what24",
-    ),
-    const ProjectModel(
-      title: "Lebone",
-      description:
-          "A community-funded electricity relief platform — connects verified South "
-          "Africans who need help paying for electricity with donors, pooling funds "
-          "that get distributed automatically as they come in.",
-      tags: ["Flutter", "GetX", "Firebase", "Firestore"],
-      color: Color.fromRGBO(230, 150, 20, 1),
-      icon: Icons.bolt,
+      viewUrl: "https://what24.co.za",
+      appStoreUrl: "https://apps.apple.com/za/app/what24-your-comment-section/id6788127626",
+      playStoreUrl: "https://play.google.com/store/apps/details?id=com.josiahthobejane.what24",
     ),
     const ProjectModel(
       title: "Covid 19 App (2020)",
       description:
-          "Easily get real-time stats updates on Coronavirus cases in South Africa.",
+          "Easily get real-time stats updates on Coronavirus cases in South Africa. "
+          "Discontinued — kept here for the record.",
       tags: ["Flutter", "Dart", "Firebase", "Cloud Functions", "Notifications"],
       color: Color.fromRGBO(195, 195, 195, 1),
       imageNetworkUrl: "https://covid19-app.co.za/assets/images/potrait.png",
-      viewUrl: "http://covid19-app.co.za",
+      discontinued: true,
     ),
   ];
 

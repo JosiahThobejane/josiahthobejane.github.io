@@ -10,6 +10,9 @@ class ProjectModel {
   final String? imageNetworkUrl;
   final String? viewUrl;
   final String? githubUrl;
+  final String? appStoreUrl;
+  final String? playStoreUrl;
+  final bool discontinued;
 
   const ProjectModel({
     required this.title,
@@ -21,5 +24,8 @@ class ProjectModel {
     this.imageNetworkUrl,
     this.viewUrl,
     this.githubUrl,
+    this.appStoreUrl,
+    this.playStoreUrl,
+    this.discontinued = false,
   });
 }

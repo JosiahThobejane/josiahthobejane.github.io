@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:website/model/project.dart';
@@ -42,13 +43,36 @@ class ProjectCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            project.title,
-            style: GoogleFonts.mulish(
-              textStyle: Theme.of(context).textTheme.titleLarge,
-              fontWeight: FontWeight.w800,
-              color: const Color.fromRGBO(20, 28, 59, 1),
-            ),
+          Row(
+            children: [
+              Text(
+                project.title,
+                style: GoogleFonts.mulish(
+                  textStyle: Theme.of(context).textTheme.titleLarge,
+                  fontWeight: FontWeight.w800,
+                  color: const Color.fromRGBO(20, 28, 59, 1),
+                ),
+              ),
+              if (project.discontinued) ...[
+                const SizedBox(width: 8),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: Colors.red.shade50,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: Colors.red.shade200),
+                  ),
+                  child: Text(
+                    'Discontinued',
+                    style: GoogleFonts.mulish(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.red.shade700,
+                    ),
+                  ),
+                ),
+              ],
+            ],
           ),
           const SizedBox(height: 8),
           Wrap(
@@ -77,19 +101,32 @@ class ProjectCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          Row(
+          Wrap(
+            spacing: 4,
             children: [
               if (project.viewUrl != null)
                 TextButton.icon(
                   onPressed: () => _launch(project.viewUrl!),
                   icon: const Icon(Icons.visibility, size: 16),
-                  label: const Text('View'),
+                  label: const Text('Website'),
                 ),
               if (project.githubUrl != null)
                 TextButton.icon(
                   onPressed: () => _launch(project.githubUrl!),
                   icon: const Icon(Icons.code, size: 16),
                   label: const Text('GitHub'),
+                ),
+              if (project.appStoreUrl != null)
+                TextButton.icon(
+                  onPressed: () => _launch(project.appStoreUrl!),
+                  icon: const FaIcon(FontAwesomeIcons.appStoreIos, size: 16),
+                  label: const Text('App Store'),
+                ),
+              if (project.playStoreUrl != null)
+                TextButton.icon(
+                  onPressed: () => _launch(project.playStoreUrl!),
+                  icon: const FaIcon(FontAwesomeIcons.googlePlay, size: 16),
+                  label: const Text('Google Play'),
                 ),
             ],
           ),
