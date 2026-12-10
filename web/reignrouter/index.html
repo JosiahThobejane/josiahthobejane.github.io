@@ -1,59 +1,166 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ReignRouter</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reign Router — Take control of your Rain the101</title>
+<meta name="description" content="Reign Router puts your Rain the101 in your pocket: live usage and signal, one-tap device blocking, bedtime Wi-Fi schedules, website filtering and more.">
+<meta name="author" content="Josiah Thobejane">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="icon.png">
 
-  <link rel="icon" href="https://josiahthobejane.github.io/assets/img/anime.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reign Router — Take control of your Rain the101">
+<meta property="og:description" content="Live usage and signal, one-tap device blocking, bedtime Wi-Fi schedules and more — for the Rain the101.">
+<meta property="og:url" content="https://reign.josiahthobejane.com/">
+<meta property="og:image" content="https://reign.josiahthobejane.com/icon.png">
+<meta name="twitter:card" content="summary">
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.5.2/animate.css">
-  <link rel="stylesheet" href="https://mattfarley.ca/css/main.css">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">
+<style>
+  :root{
+    --accent:#1EAF9E;--accent-dark:#179383;--ink:#0F1C2E;--muted:#5A6B7B;
+    --line:#E6EBF0;--card:#FFFFFF;--bg:#F6F9F9;--navy:#0B1622;
+    --radius:18px;--maxw:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
 
-  <meta name="author" content="Josiah Thobejane, OvalU Tech">
-  <meta name="description" content="ReignRouter - manage and monitor your home network routers.">
-  <meta name="application-name" content="ReignRouter">
+  header.nav{position:sticky;top:0;z-index:10;background:rgba(246,249,249,.82);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+  .brand img{width:30px;height:30px;border-radius:8px}
+  .nav a.cta{background:var(--accent);color:#fff;padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px}
+  .nav a.cta:hover{background:var(--accent-dark)}
 
-  <meta property="og:title" content="ReignRouter" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://josiahthobejane.com/reignrouter" />
-  <meta property="og:description" content="ReignRouter - manage and monitor your home network routers." />
-  <meta property="og:site_name" content="ReignRouter" />
+  .hero{text-align:center;padding:72px 0 44px}
+  .eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.4px;color:var(--accent);
+    background:rgba(30,175,158,.1);padding:6px 12px;border-radius:999px;text-transform:uppercase;margin-bottom:20px}
+  .hero h1{font-size:clamp(34px,6vw,58px);line-height:1.08;font-weight:800;letter-spacing:-1px;max-width:14ch;margin:0 auto 18px}
+  .hero h1 .grad{background:linear-gradient(120deg,var(--accent),#3fd0bd);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.sub{font-size:clamp(17px,2.4vw,21px);color:var(--muted);max-width:52ch;margin:0 auto 32px}
+
+  .stores{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .store{display:inline-flex;align-items:center;gap:11px;background:var(--navy);color:#fff;
+    padding:12px 20px;border-radius:14px;transition:transform .12s ease,opacity .12s ease}
+  .store:hover{transform:translateY(-2px);opacity:.92}
+  .store svg{width:26px;height:26px;flex:none;fill:#fff}
+  .store .label{text-align:left;line-height:1.15}
+  .store .label small{display:block;font-size:11px;opacity:.8;font-weight:500}
+  .store .label span{font-size:17px;font-weight:700}
+
+  /* Screenshot gallery */
+  .shots{padding:16px 0 48px}
+  .shots-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding:12px 20px 24px;scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+  .shots-track::-webkit-scrollbar{height:8px}
+  .shots-track::-webkit-scrollbar-thumb{background:var(--accent);border-radius:8px}
+  .shots-track::before,.shots-track::after{content:"";flex:0 0 max(0px,calc((100vw - var(--maxw))/2 - 20px))}
+  .shot{flex:0 0 auto;width:230px;scroll-snap-align:center;border-radius:22px;overflow:hidden;
+    box-shadow:0 10px 30px rgba(15,28,46,.10)}
+  .shot img{width:100%;height:auto}
+
+  section{padding:52px 0}
+  .section-head{text-align:center;max-width:46ch;margin:0 auto 10px}
+  .section-head h2{font-size:clamp(24px,4vw,34px);font-weight:800;letter-spacing:-.5px;margin-bottom:10px}
+  .section-head p{color:var(--muted);font-size:17px}
+
+  .band{background:var(--navy);color:#fff;border-radius:24px;padding:48px 32px;text-align:center}
+  .band h2{font-size:clamp(24px,4vw,34px);font-weight:800;margin-bottom:12px;letter-spacing:-.5px}
+  .band p{color:#A9B7C6;max-width:52ch;margin:0 auto 28px;font-size:17px}
+  .band .store{background:#fff;color:var(--navy)}
+  .band .store svg{fill:var(--navy)}
+  .band .store .label small{opacity:.65}
+
+  footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:14px;margin-top:8px}
+  .foot-inner{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  .foot-links{display:flex;gap:22px;flex-wrap:wrap}
+  .foot-links a:hover{color:var(--accent)}
+  .foot-brand{display:flex;align-items:center;gap:9px;font-weight:700;color:var(--ink)}
+  .foot-brand img{width:24px;height:24px;border-radius:7px}
+  .disclaimer{margin-top:18px;font-size:12.5px;color:#93A2B0;max-width:70ch}
+</style>
 </head>
 <body>
-  <nav class="navbar is-transparent">
-    <div class="container">
-      <div class="navbar-brand">
-        <a class="navbar-item" href="/">
-          <span class="title is-4">Josiah Thobejane</span>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/reignrouter/"><img src="icon.png" alt="Reign Router icon">Reign Router</a>
+    <a class="cta" href="#get">Get the app</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <span class="eyebrow">For the Rain the101</span>
+    <h1>Take control of your <span class="grad">Rain Wi-Fi</span></h1>
+    <p class="sub">Reign Router puts your Rain the101 in your pocket: see live usage and signal, block a device in one tap, and set bedtime Wi-Fi schedules — all from your phone.</p>
+    <div class="stores" id="get">
+      <a class="store" href="https://apps.apple.com/app/id6844544545" aria-label="Download on the App Store">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.42 2.2-1.12 3-.76.88-2 1.56-3.06 1.47-.13-1.1.42-2.27 1.08-3 .74-.83 2.05-1.45 3.1-1.47zM20.9 17.1c-.55 1.27-.82 1.84-1.53 2.96-.99 1.57-2.38 3.52-4.1 3.53-1.53.02-1.93-1-4.01-.99-2.08.01-2.52 1.01-4.05.99-1.72-.02-3.04-1.78-4.03-3.34C-1.3 15.9-1.6 10.4 1.08 7.5c1.14-1.24 2.72-2 4.22-2 1.53 0 2.49 1 3.76 1 1.23 0 1.98-1 3.75-1 1.34 0 2.76.73 3.77 2-3.31 1.81-2.77 6.54.32 7.6z"/></svg>
+        <span class="label"><small>Download on the</small><span>App Store</span></span>
+      </a>
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.josiahthobejane.reignrouter" aria-label="Get it on Google Play">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.2c-.3.3-.5.8-.5 1.4v16.8c0 .6.2 1.1.5 1.4l.1.1 9.4-9.4v-.2L3.6 2.2zM17 15.3l-3.1-3.1v-.2L17 8.9l3.6 2c1 .6 1 1.5 0 2.1l-3.6 2.3zM13.9 12l-9 9c.3.2.9.2 1.5-.1l10.3-5.9-2.8-3zM6.4 3.1 15.7 8.4l-1.8 1.8-9-9c-.1-.1.1-.2.5-.1z"/></svg>
+        <span class="label"><small>Get it on</small><span>Google Play</span></span>
+      </a>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <h2>Everything your router hides, in one app</h2>
+    <p>The Rain the101 has far more under the hood than its web page shows. Swipe through.</p>
+  </div>
+  <div class="shots">
+    <div class="shots-track">
+      <div class="shot"><img src="shots/01.jpg" alt="Home screen showing live data usage" loading="lazy" width="760" height="1564"></div>
+      <div class="shot"><img src="shots/02.jpg" alt="Devices list showing who is online" loading="lazy" width="760" height="1564"></div>
+      <div class="shot"><img src="shots/03.jpg" alt="Pausing a device in one tap" loading="lazy" width="760" height="1564"></div>
+      <div class="shot"><img src="shots/04.jpg" alt="Bedtime Wi-Fi schedules" loading="lazy" width="760" height="1564"></div>
+      <div class="shot"><img src="shots/05.jpg" alt="One data limit for a whole group" loading="lazy" width="760" height="1564"></div>
+      <div class="shot"><img src="shots/06.jpg" alt="Website and category filtering" loading="lazy" width="760" height="1564"></div>
+      <div class="shot"><img src="shots/07.jpg" alt="Usage history showing where data goes" loading="lazy" width="760" height="1564"></div>
+      <div class="shot"><img src="shots/08.jpg" alt="Signal and hardware stats" loading="lazy" width="760" height="1564"></div>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <div class="band">
+      <h2>Made just for the Rain the101</h2>
+      <p>Reign Router is built around the Rain the101 router and its network. No account to create — it talks straight to your router over your own Wi-Fi.</p>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/app/id6844544545" aria-label="Download on the App Store">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.42 2.2-1.12 3-.76.88-2 1.56-3.06 1.47-.13-1.1.42-2.27 1.08-3 .74-.83 2.05-1.45 3.1-1.47zM20.9 17.1c-.55 1.27-.82 1.84-1.53 2.96-.99 1.57-2.38 3.52-4.1 3.53-1.53.02-1.93-1-4.01-.99-2.08.01-2.52 1.01-4.05.99-1.72-.02-3.04-1.78-4.03-3.34C-1.3 15.9-1.6 10.4 1.08 7.5c1.14-1.24 2.72-2 4.22-2 1.53 0 2.49 1 3.76 1 1.23 0 1.98-1 3.75-1 1.34 0 2.76.73 3.77 2-3.31 1.81-2.77 6.54.32 7.6z"/></svg>
+          <span class="label"><small>Download on the</small><span>App Store</span></span>
+        </a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.josiahthobejane.reignrouter" aria-label="Get it on Google Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.2c-.3.3-.5.8-.5 1.4v16.8c0 .6.2 1.1.5 1.4l.1.1 9.4-9.4v-.2L3.6 2.2zM17 15.3l-3.1-3.1v-.2L17 8.9l3.6 2c1 .6 1 1.5 0 2.1l-3.6 2.3zM13.9 12l-9 9c.3.2.9.2 1.5-.1l10.3-5.9-2.8-3zM6.4 3.1 15.7 8.4l-1.8 1.8-9-9c-.1-.1.1-.2.5-.1z"/></svg>
+          <span class="label"><small>Get it on</small><span>Google Play</span></span>
         </a>
       </div>
     </div>
-  </nav>
-
-  <section class="hero is-white has-text-left is-medium is-fullheight-with-navbar">
-    <div class="hero-body">
-      <div class="container">
-        <div class="columns is-centered">
-          <div class="column">
-            <h1 class="title is-spaced is-size-1-desktop is-size-2-tablet is-size-3-mobile">ReignRouter</h1>
-            <h2 class="subtitle is-light is-size-4-desktop">
-              Manage and keep track of the routers on your network, all in one place.
-            </h2>
-
-            <p class="buttons are-small">
-              <a class="button is-info" href="/reignrouter/privacy">
-                <span class="icon">
-                  <i class="fas fa-shield-alt"></i>
-                </span>
-                <span>Privacy Policy</span>
-              </a>
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
   </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-inner">
+      <a class="foot-brand" href="/reignrouter/"><img src="icon.png" alt="">Reign Router</a>
+      <nav class="foot-links">
+        <a href="#get">Download</a>
+        <a href="https://josiahthobejane.com/reignrouter/privacy/">Privacy Policy</a>
+        <a href="mailto:josiahthobejane@gmail.com">Support</a>
+      </nav>
+    </div>
+    <p class="disclaimer">Reign Router is an independent app and is not affiliated with, endorsed by, or sponsored by Rain. "Rain" and "the101" are trademarks of their respective owners. &copy; <span id="yr"></span> Josiah Thobejane.</p>
+  </div>
+</footer>
+
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 </body>
 </html>
