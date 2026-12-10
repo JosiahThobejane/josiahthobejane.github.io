@@ -3,18 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reign Router — Take control of your Rain the101</title>
-<meta name="description" content="Reign Router puts your Rain the101 in your pocket: live usage and signal, one-tap device blocking, bedtime Wi-Fi schedules, website filtering and more.">
+<title>Reign Router — Rain the101 Router App for iPhone &amp; Android</title>
+<meta name="description" content="Manage your Rain the101 router from your phone: live data usage and 5G signal, block devices in one tap, bedtime Wi-Fi schedules, data limits and website filtering.">
 <meta name="author" content="Josiah Thobejane">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#1EAF9E">
+<meta name="apple-itunes-app" content="app-id=6844544545">
+<link rel="canonical" href="https://josiahthobejane.com/reignrouter/">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="icon.png">
 
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Reign Router">
+<meta property="og:locale" content="en_ZA">
 <meta property="og:title" content="Reign Router — Take control of your Rain the101">
 <meta property="og:description" content="Live usage and signal, one-tap device blocking, bedtime Wi-Fi schedules and more — for the Rain the101.">
-<meta property="og:url" content="https://reign.josiahthobejane.com/">
-<meta property="og:image" content="https://reign.josiahthobejane.com/icon.png">
+<meta property="og:url" content="https://josiahthobejane.com/reignrouter/">
+<meta property="og:image" content="https://josiahthobejane.com/reignrouter/icon.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="Reign Router app icon">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Reign Router — Take control of your Rain the101">
+<meta name="twitter:description" content="Live usage and signal, one-tap device blocking, bedtime Wi-Fi schedules and more — for the Rain the101.">
+<meta name="twitter:image" content="https://josiahthobejane.com/reignrouter/icon.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Reign Router",
+  "url": "https://josiahthobejane.com/reignrouter/",
+  "image": "https://josiahthobejane.com/reignrouter/icon.png",
+  "description": "Manage your Rain the101 router from your phone: live data usage and 5G signal, one-tap device blocking, bedtime Wi-Fi schedules, group data limits, website filtering and usage history.",
+  "operatingSystem": "iOS, Android",
+  "applicationCategory": "UtilitiesApplication",
+  "inLanguage": "en",
+  "screenshot": [
+    "https://josiahthobejane.com/reignrouter/shots/01.jpg",
+    "https://josiahthobejane.com/reignrouter/shots/02.jpg",
+    "https://josiahthobejane.com/reignrouter/shots/04.jpg",
+    "https://josiahthobejane.com/reignrouter/shots/06.jpg"
+  ],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "ZAR" },
+  "author": { "@type": "Person", "name": "Josiah Thobejane", "url": "https://josiahthobejane.com/" },
+  "installUrl": [
+    "https://apps.apple.com/app/id6844544545",
+    "https://play.google.com/store/apps/details?id=com.josiahthobejane.reignrouter"
+  ],
+  "sameAs": [
+    "https://apps.apple.com/app/id6844544545",
+    "https://play.google.com/store/apps/details?id=com.josiahthobejane.reignrouter"
+  ]
+}
+</script>
 
 <style>
   :root{
@@ -77,6 +119,11 @@
   .band .store svg{fill:var(--navy)}
   .band .store .label small{opacity:.65}
 
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px}
+  .feature{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .feature h3{font-size:16px;font-weight:700;margin-bottom:4px}
+  .feature p{font-size:14.5px;color:var(--muted)}
+
   footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:14px;margin-top:8px}
   .foot-inner{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
   .foot-links{display:flex;gap:22px;flex-wrap:wrap}
@@ -118,16 +165,33 @@
   </div>
   <div class="shots">
     <div class="shots-track">
-      <div class="shot"><img src="shots/01.jpg" alt="Home screen showing live data usage" loading="lazy" width="760" height="1564"></div>
-      <div class="shot"><img src="shots/02.jpg" alt="Devices list showing who is online" loading="lazy" width="760" height="1564"></div>
-      <div class="shot"><img src="shots/03.jpg" alt="Pausing a device in one tap" loading="lazy" width="760" height="1564"></div>
-      <div class="shot"><img src="shots/04.jpg" alt="Bedtime Wi-Fi schedules" loading="lazy" width="760" height="1564"></div>
-      <div class="shot"><img src="shots/05.jpg" alt="One data limit for a whole group" loading="lazy" width="760" height="1564"></div>
-      <div class="shot"><img src="shots/06.jpg" alt="Website and category filtering" loading="lazy" width="760" height="1564"></div>
-      <div class="shot"><img src="shots/07.jpg" alt="Usage history showing where data goes" loading="lazy" width="760" height="1564"></div>
-      <div class="shot"><img src="shots/08.jpg" alt="Signal and hardware stats" loading="lazy" width="760" height="1564"></div>
+      <div class="shot"><img src="shots/01.jpg" alt="Home screen showing live data usage" loading="lazy" width="600" height="1303"></div>
+      <div class="shot"><img src="shots/02.jpg" alt="Devices list showing who is online" loading="lazy" width="600" height="1303"></div>
+      <div class="shot"><img src="shots/03.jpg" alt="Pausing a device in one tap" loading="lazy" width="600" height="1303"></div>
+      <div class="shot"><img src="shots/04.jpg" alt="Bedtime Wi-Fi schedules" loading="lazy" width="600" height="1303"></div>
+      <div class="shot"><img src="shots/05.jpg" alt="One data limit for a whole group" loading="lazy" width="600" height="1303"></div>
+      <div class="shot"><img src="shots/06.jpg" alt="Website and category filtering" loading="lazy" width="600" height="1303"></div>
+      <div class="shot"><img src="shots/07.jpg" alt="Usage history showing where data goes" loading="lazy" width="600" height="1303"></div>
+      <div class="shot"><img src="shots/08.jpg" alt="Signal and hardware stats" loading="lazy" width="600" height="1303"></div>
     </div>
   </div>
+
+  <section class="wrap" aria-labelledby="features-title">
+    <div class="section-head">
+      <h2 id="features-title">What you can do with Reign Router</h2>
+      <p>Everything you need to run your Rain the101 at home.</p>
+    </div>
+    <div class="features">
+      <div class="feature"><h3>Live data usage</h3><p>See how much data your home is using right now, from the home screen.</p></div>
+      <div class="feature"><h3>See who's online</h3><p>A list of every device connected to your Rain Wi-Fi.</p></div>
+      <div class="feature"><h3>Block a device in one tap</h3><p>Pause any phone, laptop or console instantly.</p></div>
+      <div class="feature"><h3>Bedtime Wi-Fi schedules</h3><p>Switch off Wi-Fi for chosen devices at set times.</p></div>
+      <div class="feature"><h3>Group data limits</h3><p>Set one data limit for a whole group of devices.</p></div>
+      <div class="feature"><h3>Website filtering</h3><p>Block websites and whole categories across your network.</p></div>
+      <div class="feature"><h3>Usage history</h3><p>Find out where your data goes, device by device.</p></div>
+      <div class="feature"><h3>Signal and hardware stats</h3><p>Check your router's signal and hardware details.</p></div>
+    </div>
+  </section>
 
   <section class="wrap">
     <div class="band">
@@ -153,8 +217,8 @@
       <a class="foot-brand" href="/reignrouter/"><img src="icon.png" alt="">Reign Router</a>
       <nav class="foot-links">
         <a href="#get">Download</a>
-        <a href="https://josiahthobejane.com/reignrouter/privacy/">Privacy Policy</a>
-        <a href="mailto:josiahthobejane@gmail.com">Support</a>
+        <a href="/reignrouter/privacy/">Privacy Policy</a>
+        <a href="mailto:me@josiahthobejane.com">Support</a>
       </nav>
     </div>
     <p class="disclaimer">Reign Router is an independent app and is not affiliated with, endorsed by, or sponsored by Rain. "Rain" and "the101" are trademarks of their respective owners. &copy; <span id="yr"></span> Josiah Thobejane.</p>
