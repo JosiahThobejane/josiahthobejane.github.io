@@ -1,0 +1,90 @@
+/* Registered so the glow can fade from one scene's colour to the next. */
+@property --glow {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #007a57;
+}
+
+.stage {
+  --echo-x: 0;
+  --echo-y: 0;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transition: --glow 0.9s ease;
+}
+
+/* Ends the glow softly, so scrolling past it shows no edge. */
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: 84% 0 0;
+  background: linear-gradient(transparent, var(--black));
+}
+
+/* Leans towards the pointer, the opposite way to the echoes. */
+.glow {
+  position: absolute;
+  inset: -15%;
+  background: radial-gradient(ellipse 34% 48% at 50% 47%, var(--glow), transparent);
+  transform: translate(calc(var(--echo-x) * -9%), calc(var(--echo-y) * -7%));
+  will-change: transform;
+}
+
+.portrait {
+  --echo-spread: 3.4%;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: end center;
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.portrait > * {
+  width: min(88vh, 50vw);
+}
+/* The jacket sinks into the dark, so the cutout has no visible bottom edge. */
+.portrait::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(transparent, var(--black) 92%);
+}
+
+/* Echoes dissolve before they reach the greeting. */
+@media (min-width: 961px) {
+  .portrait {
+    --words-end: calc(var(--gutter) + min(24rem, 30vw));
+    mask-image: linear-gradient(
+      to right,
+      transparent calc(var(--words-end) - 6rem),
+      rgb(0 0 0 / 30%) var(--words-end),
+      #000 calc(var(--words-end) + 3rem)
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    --echo-x: -0.55;
+    transition: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .stage {
+    bottom: auto;
+    height: 56svh;
+  }
+  .glow {
+    background: radial-gradient(ellipse 58% 48% at 50% 46%, var(--glow), transparent);
+  }
+  .portrait > * {
+    width: min(112vw, 52svh);
+  }
+}

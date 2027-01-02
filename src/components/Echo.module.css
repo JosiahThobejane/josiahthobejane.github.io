@@ -1,0 +1,18 @@
+.echo {
+  position: relative;
+}
+
+.copy {
+  position: absolute;
+  inset: 0;
+  opacity: calc(0.62 - var(--depth) * 0.085);
+  transform: translate(
+    calc(var(--echo-x) * var(--depth) * var(--echo-spread, 4.6%)),
+    calc(var(--echo-y) * var(--depth) * 1.1%)
+  );
+  will-change: transform;
+}
+
+.subject {
+  position: relative;
+}
