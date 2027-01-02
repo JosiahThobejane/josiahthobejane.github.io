@@ -1,0 +1,100 @@
+.rail {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(2rem, 5vh, 4rem);
+  min-height: 100%;
+  padding: var(--gutter);
+}
+
+.name {
+  font-weight: 800;
+}
+
+.role {
+  max-width: 24ch;
+  color: var(--mist);
+}
+
+/* Focus passes through here on its way to the first word, which shows its own outline. */
+.menu {
+  outline: none;
+}
+
+.index {
+  display: grid;
+}
+
+.entry {
+  display: block;
+  width: fit-content;
+  color: var(--white);
+  font-family: var(--display);
+  font-size: clamp(2.75rem, min(4vw, 8vh), 4.5rem);
+  font-weight: 700;
+  font-stretch: 75%;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  transition: font-stretch 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.entry:hover,
+.entry:focus-visible,
+.entry[data-highlighted],
+.entry[aria-current='page'] {
+  font-stretch: 135%;
+}
+
+.links {
+  display: grid;
+  /* The second column never gets narrower than its row of icons. */
+  grid-template-columns: 1fr minmax(max-content, 1fr);
+  gap: 1.75rem 1.5rem;
+}
+
+.group h2 {
+  margin-bottom: 0.35rem;
+  color: var(--mist);
+  font: inherit;
+}
+
+.group a {
+  display: inline-block;
+  padding-block: 0.15rem;
+  font-weight: 700;
+  text-decoration-color: transparent;
+}
+
+.group a:hover {
+  text-decoration-color: currentColor;
+}
+
+.social {
+  display: flex;
+  /* Lines the first icon up with the heading while keeping a comfortable tap area. */
+  margin-left: -0.6rem;
+}
+
+.social a {
+  display: block;
+  padding: 0.6rem;
+  border-radius: 0.6rem;
+  transition: background-color 0.15s ease;
+}
+
+.social a:hover {
+  background: rgb(243 246 244 / 14%);
+}
+
+.social svg {
+  display: block;
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entry {
+    transition: none;
+  }
+}

@@ -1,0 +1,116 @@
+:root {
+  --black: #000;
+  --white: #f3f6f4;
+  --mist: #b7c3bd;
+  --green: #00664b;
+  --glow: #007a57;
+  --display: 'Anybody Variable', 'Arial Black', sans-serif;
+  --body: 'Mulish Variable', system-ui, sans-serif;
+  --gutter: clamp(1.25rem, 3vw, 2.75rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Everything is sized in rem, so the whole page grows a little on big monitors. */
+  font-size: clamp(100%, 59.2% + 0.444vw, 125%);
+  color: var(--white);
+  background: var(--black);
+  color-scheme: dark;
+  font-family: var(--body);
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.2em;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--green);
+  color: var(--white);
+}
+
+/* Shared by links and real buttons, so it lives here instead of in one component. */
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid var(--white);
+  border-radius: 0.6rem;
+  background: var(--white);
+  color: var(--black);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.button:hover {
+  background: transparent;
+  color: var(--white);
+}
+.button.quiet {
+  border-color: rgb(243 246 244 / 45%);
+  background: rgb(0 0 0 / 35%);
+  color: var(--white);
+}
+.button.quiet:hover {
+  background: var(--white);
+  color: var(--black);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Moving between pages: titles glide, the rest fades. */
+::view-transition-group(*) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+/* The old page leaves before the new one arrives, so their words never overlap. */
+::view-transition-old(root),
+::view-transition-old(.title) {
+  animation-duration: 0.14s;
+}
+::view-transition-new(root),
+::view-transition-new(.title) {
+  animation-duration: 0.3s;
+  animation-delay: 0.1s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}

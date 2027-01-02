@@ -1,0 +1,26 @@
+.page {
+  max-width: 62rem;
+  padding: calc(var(--gutter) * 2 + 5rem) var(--gutter) clamp(4rem, 12vh, 8rem);
+}
+
+.title {
+  view-transition-class: title;
+  width: fit-content;
+  max-width: 18ch;
+  margin-bottom: clamp(1.5rem, 4vh, 2.5rem);
+  font-family: var(--display);
+  font-size: clamp(2.25rem, 4.4vw, 4rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.prose {
+  max-width: 58ch;
+  font-size: 1.125rem;
+}
+
+.prose > p + p {
+  margin-top: 1.25em;
+}
