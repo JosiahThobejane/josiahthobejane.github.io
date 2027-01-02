@@ -1,16 +1,21 @@
-# website
+# josiahthobejane.com
 
-A new Flutter project.
+My personal site. React, TypeScript, Vite and React Router, prerendered to static HTML.
 
-## Getting Started
+```sh
+npm install
+npm run dev        # http://localhost:5173
+npm run lint
+npm run typecheck
+npm run build      # static site in dist/client
+npm run preview    # serve the build
+```
 
-This project is a starting point for a Flutter application.
+## Where things are
 
-A few resources to get you started if this is your first Flutter project:
+- `src/data`: the words and links. Edit `projects.ts` to add a project.
+- `src/routes`: one file per page. `shell.tsx` holds the menu that every page shares.
+- `src/components`: the home page stage, the menu and shared page parts.
+- `public`: files served as they are, including the Reign Router site, its privacy policy and the FirstCheck redirect.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Pushing to `master` builds the site and publishes it to the `gh-pages` branch.
