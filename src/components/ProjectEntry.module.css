@@ -1,0 +1,109 @@
+/* Lets links land with a little room above the picture. */
+.project {
+  scroll-margin-top: var(--gutter);
+}
+
+.project + .project {
+  margin-top: clamp(4rem, 9vh, 7rem);
+}
+
+.media {
+  display: flex;
+  justify-content: center;
+  gap: 4%;
+  height: clamp(18rem, 36vw, 32rem);
+  overflow: hidden;
+  border-radius: 1.25rem;
+}
+
+.screen {
+  width: 27%;
+  margin-top: 7%;
+}
+.screen:nth-child(2) {
+  margin-top: 3%;
+}
+
+.screen img {
+  display: block;
+  height: auto;
+  border: 0.35rem solid #10201a;
+  border-radius: clamp(1rem, 2.4vw, 2rem);
+}
+
+.logo {
+  align-self: center;
+  width: 34%;
+}
+.logo img {
+  display: block;
+  width: 100%;
+}
+
+.text {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 1rem 2.5rem;
+  margin-top: 1.5rem;
+}
+
+.text h2 {
+  font-family: var(--display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.summary,
+.builtWith {
+  color: var(--mist);
+}
+
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.highlights strong {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 2.3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.builtWith {
+  margin-top: 0.75rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.25rem;
+  font-weight: 700;
+}
+
+@media (max-width: 1240px) {
+  .highlights {
+    grid-template-columns: 1fr 1fr;
+  }
+  .highlights strong {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+  }
+}
+
+@media (max-width: 560px) {
+  .text {
+    grid-template-columns: 1fr;
+  }
+  .media {
+    height: 20rem;
+  }
+  .screen {
+    width: 44%;
+    flex: none;
+  }
+}

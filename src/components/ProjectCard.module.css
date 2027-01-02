@@ -1,0 +1,78 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  min-height: 30rem;
+  padding: 1.75rem 1.75rem 0;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  text-decoration: none;
+}
+
+.card h3 {
+  font-family: var(--display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.card p {
+  max-width: 28ch;
+  margin-top: 0.35rem;
+}
+
+/* Bleeds past the card's padding so the tilted phones run off its edges. */
+.media {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 0;
+  margin: 0 -1.75rem;
+  padding-top: 3rem;
+}
+
+.screen {
+  flex: none;
+  width: min(48%, 13rem);
+  rotate: -9deg;
+}
+.screen + .screen {
+  margin-top: 3.25rem;
+}
+
+.screen img {
+  display: block;
+  height: auto;
+  border: 0.35rem solid #10201a;
+  border-radius: 1.75rem;
+}
+
+.logo {
+  align-self: center;
+  width: 52%;
+  margin-top: -3rem;
+  rotate: -9deg;
+}
+.logo img {
+  display: block;
+  width: 100%;
+}
+
+.screen,
+.logo {
+  transition:
+    rotate 0.5s cubic-bezier(0.2, 0.9, 0.3, 1),
+    translate 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.card:hover :is(.screen, .logo),
+.card:focus-visible :is(.screen, .logo) {
+  rotate: 0deg;
+  translate: 0 -0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen,
+  .logo {
+    transition: none;
+  }
+}
