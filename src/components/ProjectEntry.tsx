@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import type { Project } from '../data/projects'
 import { useOnSeen } from '../hooks/useOnSeen'
 import { CountUp } from './CountUp'
+import { IconLinks } from './IconLinks'
 import { Rise } from './Rise'
 import styles from './ProjectEntry.module.css'
 
@@ -43,15 +44,9 @@ export function ProjectEntry({ project }: ProjectEntryProps) {
         <div>
           <p>{description}</p>
           <p className={styles.builtWith}>Built with {builtWith}.</p>
-          <ul className={styles.links}>
-            {links.map(({ label, href }) => (
-              <li key={href}>
-                <a href={href} aria-label={`${label}, ${name}`}>
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div className={styles.links}>
+            <IconLinks links={links} subject={name} />
+          </div>
         </div>
       </div>
     </article>

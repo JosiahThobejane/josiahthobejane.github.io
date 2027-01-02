@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router'
 import { appLinks, profile, sections, socialLinks, type SectionId } from '../data/profile'
-import { SocialIcon } from './SocialIcon'
+import { IconLinks } from './IconLinks'
 import styles from './Rail.module.css'
 
 type RailProps = {
@@ -53,15 +53,7 @@ export function Rail({ highlighted, onPreview }: RailProps) {
         </section>
         <section className={styles.group}>
           <h2>Elsewhere</h2>
-          <ul className={styles.social}>
-            {socialLinks.map(({ label, icon, href }) => (
-              <li key={href}>
-                <a href={href} aria-label={label} title={label}>
-                  <SocialIcon name={icon} />
-                </a>
-              </li>
-            ))}
-          </ul>
+          <IconLinks links={socialLinks} />
         </section>
       </footer>
     </div>

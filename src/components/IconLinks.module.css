@@ -1,0 +1,22 @@
+.list {
+  display: flex;
+  /* Lines the first icon up with the text above while keeping a comfortable tap area. */
+  margin-left: -0.6rem;
+}
+
+.list a {
+  display: block;
+  padding: 0.6rem;
+  border-radius: 0.6rem;
+  transition: background-color 0.15s ease;
+}
+
+.list a:hover {
+  background: rgb(243 246 244 / 14%);
+}
+
+.list svg {
+  display: block;
+  width: 1.4rem;
+  height: 1.4rem;
+}

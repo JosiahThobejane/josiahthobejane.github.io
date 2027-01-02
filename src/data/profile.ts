@@ -1,4 +1,4 @@
-import type { SocialIconName } from '../components/SocialIcon'
+import type { IconLink } from '../components/IconLinks'
 
 export const profile = {
   name: 'Josiah Thobejane',
@@ -7,7 +7,7 @@ export const profile = {
   url: 'https://josiahthobejane.com',
 }
 
-export const socialLinks: { label: string; icon: SocialIconName; href: string }[] = [
+export const socialLinks: IconLink[] = [
   { label: 'GitHub', icon: 'github', href: 'https://github.com/josiahthobejane' },
   { label: 'LinkedIn', icon: 'linkedin', href: 'https://linkedin.com/in/josiahthobejane' },
   { label: 'X (Twitter)', icon: 'x', href: 'https://twitter.com/josiahthobejane' },

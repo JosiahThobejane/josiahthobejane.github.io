@@ -70,29 +70,6 @@
   text-decoration-color: currentColor;
 }
 
-.social {
-  display: flex;
-  /* Lines the first icon up with the heading while keeping a comfortable tap area. */
-  margin-left: -0.6rem;
-}
-
-.social a {
-  display: block;
-  padding: 0.6rem;
-  border-radius: 0.6rem;
-  transition: background-color 0.15s ease;
-}
-
-.social a:hover {
-  background: rgb(243 246 244 / 14%);
-}
-
-.social svg {
-  display: block;
-  width: 1.4rem;
-  height: 1.4rem;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .entry {
     transition: none;

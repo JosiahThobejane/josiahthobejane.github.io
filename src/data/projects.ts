@@ -7,9 +7,8 @@ import reignUsage from '../assets/reign-usage.webp'
 import what24Discussion from '../assets/what24-discussion.webp'
 import what24Home from '../assets/what24-home.webp'
 import what24Listings from '../assets/what24-listings.webp'
+import type { IconLink } from '../components/IconLinks'
 import { hackathonPostUrl } from './profile'
-
-export type Link = { label: string; href: string }
 
 export type Project = {
   id: string
@@ -21,7 +20,7 @@ export type Project = {
   builtWith: string
   /** CSS background behind the project's pictures. */
   background: string
-  links: Link[]
+  links: IconLink[]
   /** Three phone screens. The middle one is the star; the home page shows the last two. */
   screens: { src: string; alt: string }[]
 }
@@ -42,7 +41,7 @@ export const projects: Project[] = [
     ],
     builtWith: 'Next.js, Cloudflare Workers and Firestore',
     background: 'radial-gradient(ellipse 70% 90% at 50% 60%, #2f78f0, #001f57)',
-    links: [{ label: 'Website', href: 'https://www.electai.co.za' }],
+    links: [{ label: 'Website', icon: 'website', href: 'https://www.electai.co.za' }],
     screens: [
       { src: electaiWard, alt: 'ElectAI page for finding the candidates in your ward' },
       { src: electaiHome, alt: 'ElectAI home page with a box for asking about any issue' },
@@ -58,10 +57,11 @@ export const projects: Project[] = [
     builtWith: 'Flutter, GetX, Firebase and Dio',
     background: 'radial-gradient(ellipse 70% 90% at 50% 60%, #1eaf9e, #06302b)',
     links: [
-      { label: 'Website', href: '/reignrouter/' },
-      { label: 'App Store', href: 'https://apps.apple.com/app/id6844544545' },
+      { label: 'Website', icon: 'website', href: '/reignrouter/' },
+      { label: 'App Store', icon: 'appStore', href: 'https://apps.apple.com/app/id6844544545' },
       {
         label: 'Google Play',
+        icon: 'googlePlay',
         href: 'https://play.google.com/store/apps/details?id=com.josiahthobejane.reignrouter',
       },
     ],
@@ -80,13 +80,15 @@ export const projects: Project[] = [
     builtWith: 'Flutter, GetX, Firestore and Cloud Functions',
     background: 'radial-gradient(ellipse 70% 90% at 50% 60%, #23995a, #06301c)',
     links: [
-      { label: 'Website', href: 'https://what24.co.za' },
+      { label: 'Website', icon: 'website', href: 'https://what24.co.za' },
       {
         label: 'App Store',
+        icon: 'appStore',
         href: 'https://apps.apple.com/za/app/what24-your-comment-section/id6788127626',
       },
       {
         label: 'Google Play',
+        icon: 'googlePlay',
         href: 'https://play.google.com/store/apps/details?id=com.josiahthobejane.what24',
       },
     ],
@@ -103,7 +105,7 @@ export type ArchivedProject = {
   year: number
   description: string
   builtWith: string
-  link?: Link
+  link?: { label: string; href: string }
 }
 
 export const archive: ArchivedProject[] = [
