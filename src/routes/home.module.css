@@ -1,0 +1,275 @@
+.hero {
+  position: relative;
+  height: 100svh;
+}
+
+.greeting {
+  position: absolute;
+  bottom: var(--gutter);
+  left: var(--gutter);
+  width: min(24rem, 30vw);
+}
+
+.greeting h1 {
+  font-family: var(--display);
+  font-size: clamp(2.5rem, min(4.6vw, 9vh), 5rem);
+  font-weight: 600;
+  font-stretch: 100%;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* Each greeting arrives the way the menu words stretch. */
+.hello {
+  display: block;
+  width: fit-content;
+  transform-origin: left;
+  animation: hello 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes hello {
+  from {
+    font-stretch: 50%;
+    opacity: 0;
+  }
+}
+
+.stat {
+  display: block;
+  margin-top: 1.25rem;
+  color: var(--mist);
+  text-decoration: none;
+  text-wrap: balance;
+  /* Appears just after load, so the count starts unseen. */
+  animation: appear 0.5s 0.35s ease backwards;
+}
+.stat:hover {
+  color: var(--white);
+}
+
+.stat strong {
+  display: block;
+  color: var(--white);
+  font-family: var(--display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+.greeting p {
+  text-wrap: pretty;
+  margin-top: 1rem;
+  font-size: 1.125rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  width: max-content;
+  margin-top: 1.5rem;
+}
+
+.down {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--green);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.down:hover {
+  background: var(--white);
+  color: var(--black);
+}
+.down svg {
+  width: 1.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.toggle {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: none;
+  color: var(--mist);
+  cursor: pointer;
+}
+.toggle:hover {
+  color: var(--white);
+}
+.toggle svg {
+  width: 1.4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hello,
+  .stat {
+    animation: none;
+  }
+}
+
+/* Everything below the first screen keeps to the left, beside the menu. */
+.section {
+  width: calc(100% - max(23rem, 100% / 3));
+  padding: clamp(4rem, 11vh, 7rem) var(--gutter);
+  container-type: inline-size;
+  outline: none;
+}
+
+.section h2 {
+  max-width: 20ch;
+  font-family: var(--display);
+  font-size: clamp(2rem, 3.3vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+:where(.section) p {
+  max-width: 46ch;
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+  text-wrap: pretty;
+}
+
+.more {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-weight: 700;
+}
+
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2.5rem;
+}
+.about > div {
+  flex: 1 1 24rem;
+}
+.about > .mtn {
+  flex-basis: 100%;
+  margin-top: 1.5rem;
+}
+
+.mtn img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.25rem;
+}
+
+.mtn h3 {
+  margin-top: 1.5rem;
+  font-family: var(--display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.mtn p {
+  max-width: 58ch;
+  margin-top: 0.5rem;
+}
+.mtn a {
+  margin-top: 1rem;
+}
+
+.numbers {
+  display: grid;
+  gap: 1.5rem;
+  color: var(--mist);
+}
+.numbers strong {
+  display: block;
+  color: var(--white);
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.projects {
+  padding-block: clamp(2rem, 5vh, 3rem);
+}
+
+.cards {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.older {
+  color: var(--mist);
+}
+
+/* With room for two columns the cards zigzag: each spans a short row and a tall one. */
+@container (min-width: 38rem) {
+  .cards {
+    grid-template-rows: 13rem 18rem 13rem 18rem;
+    grid-template-columns: 1fr 1fr;
+  }
+  .cards > :nth-child(2) {
+    grid-area: 1 / 2 / span 2;
+  }
+  .cards > :nth-child(3) {
+    grid-area: 2 / 1 / span 2;
+  }
+  .cards > :nth-child(4) {
+    grid-area: 3 / 2 / span 2;
+  }
+  .cards .older {
+    align-self: end;
+    max-width: 32ch;
+  }
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  min-height: 75svh;
+}
+
+.address {
+  margin-top: 1.5rem;
+  font-size: clamp(1.25rem, 2.6vw, 2.25rem);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 960px) {
+  .hero {
+    height: auto;
+    padding-top: 50svh;
+  }
+  .greeting {
+    position: relative;
+    inset: auto;
+    width: auto;
+    padding-inline: var(--gutter);
+  }
+  .section {
+    width: auto;
+  }
+  .contact {
+    min-height: 0;
+  }
+}

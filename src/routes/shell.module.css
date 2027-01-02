@@ -1,0 +1,95 @@
+.shell {
+  --rail: minmax(23rem, 1fr);
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) var(--rail);
+  min-height: 100svh;
+}
+
+.view {
+  position: relative;
+  grid-row: 1;
+  grid-column: 1;
+}
+
+.shell:not([data-home]) {
+  background: radial-gradient(ellipse 45rem 32rem at 0 0, rgb(0 102 75 / 55%), transparent);
+}
+
+/* At home the picture fills the screen and the menu sits on top of it. */
+.shell[data-home] .view {
+  grid-column: 1 / -1;
+}
+
+.home {
+  position: absolute;
+  top: var(--gutter);
+  left: var(--gutter);
+  z-index: 1;
+  width: 2.25rem;
+}
+.home svg {
+  display: block;
+}
+
+.main {
+  outline: none;
+}
+
+/* On wide screens the menu is always in view, so this only appears for keyboard users. */
+.toMenu {
+  position: absolute;
+  top: var(--gutter);
+  left: calc(var(--gutter) + 3.5rem);
+  z-index: 1;
+  padding: 0.35rem 1rem;
+  border-radius: 0.6rem;
+  background: var(--white);
+  color: var(--black);
+  font-weight: 700;
+  text-decoration: none;
+}
+.toMenu:not(:focus-visible) {
+  clip-path: inset(50%);
+}
+
+.rail {
+  position: sticky;
+  top: 0;
+  grid-row: 1;
+  grid-column: 2;
+  height: 100svh;
+  overflow-y: auto;
+}
+
+/* Captured apart from the page, so the menu stays put while pages change. */
+@media (min-width: 961px) {
+  .rail {
+    view-transition-name: rail;
+  }
+}
+
+@media (max-width: 960px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shell[data-home] .view {
+    grid-column: 1;
+  }
+  /* Here the menu sits below the page, so the way to it stays visible. */
+  .toMenu,
+  .toMenu:not(:focus-visible) {
+    right: var(--gutter);
+    left: auto;
+    border: 1px solid rgb(243 246 244 / 45%);
+    background: rgb(0 0 0 / 45%);
+    color: var(--white);
+    clip-path: none;
+  }
+  .rail {
+    position: static;
+    grid-row: 2;
+    grid-column: 1;
+    height: auto;
+    padding-top: 1.5rem;
+  }
+}

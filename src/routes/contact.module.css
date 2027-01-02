@@ -1,0 +1,9 @@
+.address {
+  font-size: clamp(1.25rem, 2.6vw, 2.25rem);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  margin-top: 1.5rem;
+}

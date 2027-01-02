@@ -1,0 +1,41 @@
+.intro {
+  max-width: 48ch;
+}
+
+.list {
+  margin-top: 3.5rem;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr) auto;
+  gap: 0 1.5rem;
+  padding-block: 1.5rem;
+}
+
+.item h2 {
+  font: inherit;
+  font-weight: 800;
+}
+
+.item a {
+  font-weight: 700;
+}
+
+.year,
+.builtWith {
+  color: var(--mist);
+}
+
+.year {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 560px) {
+  .item {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .year {
+    grid-column: 1 / -1;
+  }
+}
