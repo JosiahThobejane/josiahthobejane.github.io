@@ -47,32 +47,19 @@
   border-radius: 1.75rem;
 }
 
-.logo {
-  align-self: center;
-  width: 52%;
-  margin-top: -3rem;
-  rotate: -9deg;
-}
-.logo img {
-  display: block;
-  width: 100%;
-}
-
-.screen,
-.logo {
+.screen {
   transition:
     rotate 0.5s cubic-bezier(0.2, 0.9, 0.3, 1),
     translate 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
-.card:hover :is(.screen, .logo),
-.card:focus-visible :is(.screen, .logo) {
+.card:hover .screen,
+.card:focus-visible .screen {
   rotate: 0deg;
   translate: 0 -0.75rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .screen,
-  .logo {
+  .screen {
     transition: none;
   }
 }

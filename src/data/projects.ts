@@ -4,7 +4,9 @@ import electaiWard from '../assets/electai-ward.webp'
 import reignDevices from '../assets/reign-devices.webp'
 import reignHome from '../assets/reign-home.webp'
 import reignUsage from '../assets/reign-usage.webp'
-import what24Logo from '../assets/what24.webp'
+import what24Discussion from '../assets/what24-discussion.webp'
+import what24Home from '../assets/what24-home.webp'
+import what24Listings from '../assets/what24-listings.webp'
 import { hackathonPostUrl } from './profile'
 
 export type Link = { label: string; href: string }
@@ -20,58 +22,11 @@ export type Project = {
   /** CSS background behind the project's pictures. */
   background: string
   links: Link[]
-  media:
-    | { kind: 'screens'; images: { src: string; alt: string }[] }
-    | { kind: 'logo'; src: string; alt: string }
+  /** Three phone screens. The middle one is the star; the home page shows the last two. */
+  screens: { src: string; alt: string }[]
 }
 
 export const projects: Project[] = [
-  {
-    id: 'reign-router',
-    name: 'Reign Router',
-    summary: 'Run your home Wi-Fi from your phone.',
-    description:
-      'The Rain the101 router hides most of its settings. Reign Router puts them where you can reach them: see who is online, block a device in one tap, set bedtimes and filter websites for the whole home.',
-    builtWith: 'Flutter, GetX, Firebase and Dio',
-    background: 'radial-gradient(ellipse 70% 90% at 50% 60%, #1eaf9e, #06302b)',
-    links: [
-      { label: 'Website', href: '/reignrouter/' },
-      { label: 'App Store', href: 'https://apps.apple.com/app/id6844544545' },
-      {
-        label: 'Google Play',
-        href: 'https://play.google.com/store/apps/details?id=com.josiahthobejane.reignrouter',
-      },
-    ],
-    media: {
-      kind: 'screens',
-      images: [
-        { src: reignDevices, alt: 'Reign Router listing the devices on a home network' },
-        { src: reignHome, alt: 'Reign Router home screen showing data used this month' },
-        { src: reignUsage, alt: 'Reign Router usage history by day and by device' },
-      ],
-    },
-  },
-  {
-    id: 'what24',
-    name: 'what24',
-    summary: 'The comment section that listings never had.',
-    description:
-      'Paste a link to a property or vehicle listing from sites like Property24, and start or join a discussion about that exact listing.',
-    builtWith: 'Flutter, GetX, Firestore and Cloud Functions',
-    background: '#00664b',
-    links: [
-      { label: 'Website', href: 'https://what24.co.za' },
-      {
-        label: 'App Store',
-        href: 'https://apps.apple.com/za/app/what24-your-comment-section/id6788127626',
-      },
-      {
-        label: 'Google Play',
-        href: 'https://play.google.com/store/apps/details?id=com.josiahthobejane.what24',
-      },
-    ],
-    media: { kind: 'logo', src: what24Logo, alt: 'what24 logo' },
-  },
   {
     id: 'electai',
     name: 'ElectAI',
@@ -88,14 +43,58 @@ export const projects: Project[] = [
     builtWith: 'Next.js, Cloudflare Workers and Firestore',
     background: 'radial-gradient(ellipse 70% 90% at 50% 60%, #2f78f0, #001f57)',
     links: [{ label: 'Website', href: 'https://www.electai.co.za' }],
-    media: {
-      kind: 'screens',
-      images: [
-        { src: electaiWard, alt: 'ElectAI page for finding the candidates in your ward' },
-        { src: electaiHome, alt: 'ElectAI home page with a box for asking about any issue' },
-        { src: electaiNumbers, alt: 'ElectAI page showing the 2026 local elections in numbers' },
-      ],
-    },
+    screens: [
+      { src: electaiWard, alt: 'ElectAI page for finding the candidates in your ward' },
+      { src: electaiHome, alt: 'ElectAI home page with a box for asking about any issue' },
+      { src: electaiNumbers, alt: 'ElectAI page showing the 2026 local elections in numbers' },
+    ],
+  },
+  {
+    id: 'reign-router',
+    name: 'Reign Router',
+    summary: 'Run your home Wi-Fi from your phone.',
+    description:
+      'The Rain the101 router hides most of its settings. Reign Router puts them where you can reach them: see who is online, block a device in one tap, set bedtimes and filter websites for the whole home.',
+    builtWith: 'Flutter, GetX, Firebase and Dio',
+    background: 'radial-gradient(ellipse 70% 90% at 50% 60%, #1eaf9e, #06302b)',
+    links: [
+      { label: 'Website', href: '/reignrouter/' },
+      { label: 'App Store', href: 'https://apps.apple.com/app/id6844544545' },
+      {
+        label: 'Google Play',
+        href: 'https://play.google.com/store/apps/details?id=com.josiahthobejane.reignrouter',
+      },
+    ],
+    screens: [
+      { src: reignDevices, alt: 'Reign Router listing the devices on a home network' },
+      { src: reignHome, alt: 'Reign Router home screen showing data used this month' },
+      { src: reignUsage, alt: 'Reign Router usage history by day and by device' },
+    ],
+  },
+  {
+    id: 'what24',
+    name: 'what24',
+    summary: 'The comment section that listings never had.',
+    description:
+      'Paste a link to a property or vehicle listing from sites like Property24, and start or join a discussion about that exact listing.',
+    builtWith: 'Flutter, GetX, Firestore and Cloud Functions',
+    background: 'radial-gradient(ellipse 70% 90% at 50% 60%, #23995a, #06301c)',
+    links: [
+      { label: 'Website', href: 'https://what24.co.za' },
+      {
+        label: 'App Store',
+        href: 'https://apps.apple.com/za/app/what24-your-comment-section/id6788127626',
+      },
+      {
+        label: 'Google Play',
+        href: 'https://play.google.com/store/apps/details?id=com.josiahthobejane.what24',
+      },
+    ],
+    screens: [
+      { src: what24Listings, alt: 'what24 showing car listings people are discussing' },
+      { src: what24Home, alt: 'what24 home screen with a box for pasting a listing link' },
+      { src: what24Discussion, alt: 'what24 discussion below a listing for a Kia Picanto' },
+    ],
   },
 ]
 

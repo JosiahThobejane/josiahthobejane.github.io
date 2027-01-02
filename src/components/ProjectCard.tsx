@@ -9,7 +9,7 @@ type ProjectCardProps = { project: Project; className?: string }
 
 /** A project at a glance. The whole card opens it on the Projects page. */
 export function ProjectCard({ project, className = '' }: ProjectCardProps) {
-  const { id, name, summary, background, media } = project
+  const { id, name, summary, background, screens } = project
   const mediaRef = useRef<HTMLDivElement>(null)
   useOnSeen(mediaRef, () => mediaRef.current?.setAttribute('data-seen', ''))
 
@@ -23,17 +23,11 @@ export function ProjectCard({ project, className = '' }: ProjectCardProps) {
       <h3>{name}</h3>
       <p>{summary}</p>
       <div ref={mediaRef} className={styles.media}>
-        {media.kind === 'screens' ? (
-          media.images.slice(1).map(({ src }, index) => (
-            <Rise key={src} order={index} className={styles.screen}>
-              <img src={src} alt="" width={540} height={1173} />
-            </Rise>
-          ))
-        ) : (
-          <Rise className={styles.logo}>
-            <img src={media.src} alt="" />
+        {screens.slice(1).map(({ src }, index) => (
+          <Rise key={src} order={index} className={styles.screen}>
+            <img src={src} alt="" width={540} height={1173} />
           </Rise>
-        )}
+        ))}
       </div>
     </Link>
   )

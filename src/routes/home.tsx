@@ -12,13 +12,10 @@ import { pageMeta } from '../seo'
 import styles from './home.module.css'
 import type { ShellContext } from './shell'
 
-/** The biggest one leads here; the Projects page keeps its own order. */
-const featured = [...projects].sort((a, b) => Number(!!b.highlights) - Number(!!a.highlights))
-
 export const meta = () =>
   pageMeta(
     'Josiah Thobejane, mobile developer',
-    'Mobile developer in Pretoria, South Africa. Maker of the Flutter apps Reign Router and what24.',
+    'Mobile developer in Pretoria, South Africa. Maker of ElectAI, Reign Router and what24.',
     '/',
   )
 
@@ -149,7 +146,7 @@ export default function Home() {
               See all projects
             </Link>
           </div>
-          {featured.map((project) => (
+          {projects.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
           <p className={styles.older}>

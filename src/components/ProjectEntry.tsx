@@ -8,24 +8,18 @@ import styles from './ProjectEntry.module.css'
 type ProjectEntryProps = { project: Project }
 
 export function ProjectEntry({ project }: ProjectEntryProps) {
-  const { id, name, summary, description, highlights, builtWith, background, links, media } = project
+  const { id, name, summary, description, highlights, builtWith, background, links, screens } = project
   const mediaRef = useRef<HTMLDivElement>(null)
   useOnSeen(mediaRef, () => mediaRef.current?.setAttribute('data-seen', ''))
 
   return (
     <article id={id} className={styles.project} aria-labelledby={`${id}-name`}>
       <div ref={mediaRef} className={styles.media} style={{ background }}>
-        {media.kind === 'screens' ? (
-          media.images.map((image, index) => (
-            <Rise key={image.src} order={index} className={styles.screen}>
-              <img width={540} height={1173} {...image} />
-            </Rise>
-          ))
-        ) : (
-          <Rise className={styles.logo}>
-            <img src={media.src} alt={media.alt} />
+        {screens.map((image, index) => (
+          <Rise key={image.src} order={index} className={styles.screen}>
+            <img width={540} height={1173} {...image} />
           </Rise>
-        )}
+        ))}
       </div>
 
       {highlights && (

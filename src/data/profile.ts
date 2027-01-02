@@ -27,9 +27,9 @@ export const hackathonPostUrl =
   'https://www.linkedin.com/feed/update/urn:li:activity:6791064544098713600/'
 
 export const appLinks = [
+  { label: 'ElectAI', href: 'https://www.electai.co.za' },
   { label: 'Reign Router', href: '/reignrouter/' },
   { label: 'what24', href: 'https://what24.co.za' },
-  { label: 'ElectAI', href: 'https://www.electai.co.za' },
 ]
 
 /** The menu. Hovering one on the home page plays its scenes. */
