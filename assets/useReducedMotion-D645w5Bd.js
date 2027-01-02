@@ -1,0 +1,1 @@
+import{lt as e,st as t}from"./jsx-runtime-D-ZOyMEb.js";var n=e(t(),1),r=`(prefers-reduced-motion: reduce)`;function i(e){let t=matchMedia(r);return t.addEventListener(`change`,e),()=>t.removeEventListener(`change`,e)}function a(){return n.useSyncExternalStore(i,()=>matchMedia(r).matches,()=>!0)}export{a as t};

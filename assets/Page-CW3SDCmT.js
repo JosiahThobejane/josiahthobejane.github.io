@@ -1,0 +1,1 @@
+import{t}from"./jsx-runtime-D-ZOyMEb.js";var e={page:`_page_1knvl_1`,title:`_title_1knvl_6`,prose:`_prose_1knvl_19`},n=t();function r({title:t,section:r,wide:i=!1,children:a}){return n.jsxs(`div`,{className:e.page,children:[n.jsx(`h1`,{className:e.title,style:r&&{viewTransitionName:`title-${r}`},children:t}),n.jsx(`div`,{className:i?void 0:e.prose,children:a})]})}export{r as t};
