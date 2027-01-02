@@ -98,11 +98,11 @@ export default function Home() {
         aria-labelledby="about-title"
       >
         <div>
-          <h2 id="about-title">I’ve been building software since 2018.</h2>
+          <h2 id="about-title">I’ve been building software since 2017.</h2>
           <p>
-            It started with a desktop dictionary in Java. In 2020 I built my first Flutter app, which
-            tracked Covid 19 cases, then took Flutter to hackathons and won one. All of that was
-            before I used it at work.
+            It started with publishing an app from my college’s lab PCs. In 2020 I built my first
+            Flutter app, which tracked Covid 19 cases, then took Flutter to hackathons and won one. All
+            of that was before I used it at work.
           </p>
           <Link className={styles.more} to="/about" viewTransition>
             More about me

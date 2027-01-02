@@ -14,8 +14,9 @@ export default function About() {
   return (
     <Page title="From a Java dictionary to the App Store." section="about">
       <p>
-        I started in Java in 2018 with a desktop dictionary, then a program that tweets whatever you
-        say to it. Both are in the <Link to="/archive">archive</Link>.
+        In 2017 I was publishing to the Amazon App Store from the lab PCs at Rosebank College. Java
+        came next, with a desktop dictionary in 2018 and then a program that tweets whatever you say
+        to it. Both are in the <Link to="/archive">archive</Link>.
       </p>
       <p>
         I picked up Flutter in 2020 to build a Covid 19 app with live case numbers for South Africa.
